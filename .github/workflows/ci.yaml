@@ -28,4 +28,20 @@ jobs:
       - name: Run Tests
         run: pytest
 
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and Push
+        uses: docker/build-push-action@v6
+        with:
+          push: true
+          tags: ghcr.io/${{ github.actor }}/codigo-abierto:latest
+          context: .
+          file: ./Dockerfile
+
+
         
